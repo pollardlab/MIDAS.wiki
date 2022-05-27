@@ -15,7 +15,6 @@
           --select_threshold=-1 --num_cores 12 ${midas_output}
    ``` 
 
-### Output files
    
 ## Population SNV Calling Analysis 
 
