@@ -3,46 +3,6 @@
 
 ## Single-Sample SNV Analysis
 
-### Sample commands
-
-
-  Users can adjust post-alignment filters via the following command-line options, and the defaults are:
-
-   ```
-   --mapq >= 20: discard read alignments with alignment quality < 20
-   --mapid >= 0.94: discard read alignments with alignment identity < 0.94
-   --aln_readq >= 20: discard read alignment with mean quality < 20
-   --aln_cov >= 0.75: discard read alignment with alignment coverage < 0.75
-   --aln_baseq >= 30: discard bases with quality < 30
-   ```
-
-- Single-sample pileup for all the species in the restricted species profile with paired-ends based post-alignment quality filter.
-  
-  With `paired_only` and proper `fragment_length`, MIDAS 2.0 will only recruit properly paired-ends reads for pileup. And all the post-alignment metrics will be computed based on a read pair, instead of a single read.
-
-   ```
-   midas2 run_snps --sample_name ${sample_name} -1 ${R1} -2 ${R1} \
-         --midasdb_name ${my_midasdb_name} --midasdb_dir ${my_midasdb_dir} \
-         --select_by median_marker_coverage,unique_fraction_covered \
-         --select_threshold=2,0.5 \
-         --fragment_length 2000 --paired_only \
-         --num_cores 12 ${midas_outdir}         
-    ```
-
-- Single-sample **variant calling** for all the species in the restricted species profile with paired-ends based post-alignment quality filter.
-  
-  In recognition of the need for single-sample variant calling, we added an `advanced` mode to the single-sample SNV analysis in MIDAS 2.0. In the `advanced` mode, per-species pileup results will also report major allele and minor allele for all the genomic sites covered by at least two reads, upon which custom variant calling filter can be applied by the users. Users are advised to use the setting `ignore_ambiguous` to avoid falsely calling major/minor alleles for sites with tied read counts.
-
-   ```
-   midas2 run_snps --sample_name ${sample_name} -1 ${R1} -2 ${R1} \
-         --midasdb_name ${my_midasdb_name} --midasdb_dir ${my_midasdb_dir} \
-         --select_by median_marker_coverage,unique_fraction_covered \
-         --select_threshold=2,0.5 \
-         --fragment_length 2000 --paired_only \
-         --advanced --ignore_ambiguous \
-         --num_cores 12 ${midas_outdir}         
-    ```
-
 - Single-sample pileup for all the species in a prebuilt rep-genome database. 
   
   We presuppose users already followed the [database customization](https://github.com/czbiohub/MIDAS2.0/wiki/Data-customization#population-specific-species-panel) step, and have the prebuilt rep-genome database located at `${midas_outdir}/bt2_indexes`. 
