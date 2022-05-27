@@ -1,27 +1,10 @@
 
 # SNV Module: Population Single Nucleotide Variants Calling
 
-
-
 ## Single-Sample SNV Analysis
-
-In a standard workflow, rep-genome database of the species in the restricted species profile were built for each sample, to which reads were aligned using Bowtie2. Per genomic site read pileup and nucleotide variation for **all** the species in the rep-genome database are reported by MIDAS 2.0.  
-
-MIDAS 2.0 purposely holds any filter or species selection upon the single-sample pileup results until across-samples SNV analysis. That being said, read mapping summary is reported in `snps_summay.tsv`, and pileup/variants calling results are organized by species. Therefore users can easily customize species selection on their own.
 
 ### Sample commands
 
-- Single-sample pileup for all the species in the restricted species profile: `median_marker_coverage > 2` and `unique_fraction_covered > 0.5`. 
-
-  We presuppose users already [profiling the species coverage](https://github.com/czbiohub/MIDAS2.0/wiki/Data-customization#species-to-genotype), and expect `${my_midasdb_dir}/${sample_name}/species/species_profile.tsv` exists.
-
-   ```
-   midas2 run_snps --sample_name ${sample_name} -1 ${R1} -2 ${R1} \
-         --midasdb_name ${my_midasdb_name} --midasdb_dir ${my_midasdb_dir} \
-         --select_by median_marker_coverage,unique_fraction_covered \
-         --select_threshold=2,0.5 \
-         --num_cores 12 ${midas_outdir}         
-    ```
 
   Users can adjust post-alignment filters via the following command-line options, and the defaults are:
 
