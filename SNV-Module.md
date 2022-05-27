@@ -17,20 +17,6 @@
 
 ### Output files
    
-- In the `advanced` mode, per-species pileup results will also include the called variants for **all** the covered genomic sites. 
-
-   ```
-   ref_id                    ref_pos   ref_allele  depth   count_a  count_c  count_g  count_t  major_allele  minor_allele  major_allele_freq  minor_allele_freq  allele_counts
-   gnl|Prokka|UHGG144544_1   881435    T           11      0        0        0        11       T             T             1.000              0.000              1
-   gnl|Prokka|UHGG144544_1   881436    T           13      0        5        0        8        T             C             0.615              0.385              2
-   gnl|Prokka|UHGG144544_1   881437    T           12      0        6        0        6        C             T             0.500              0.500              2
-   ```
-   - _major_allele_: the allele with the most read counts
-   - _minor_allele_: the allele with the 2nd most read counts; same with major_allele if only one allele is observed
-   - _major_allele_freq_: allele frequency of _major_allele_
-   - _minor_allele_freq_: allele frequency of _minor_allele_; 0.0 if only one allele is observed 
-   - _allele_counts_: number of alleles observed
-
 ## Population SNV Calling Analysis 
 
 Having run the single-sample SNV steps for all the samples, users next can perform the population SNV analysis using the `merge_snps` command. `merge_snps` requires a TSV file (`${my_sample_list}`) listing the `sample_name` and single-sample root output directory `midas_outdir`. See [this page](https://github.com/czbiohub/MIDAS2.0/wiki/Common-Command-Line-Arguments#across-samples-analysis) for details.
