@@ -56,40 +56,6 @@
    ``` 
 
 ### Output files
-
-- `snps_summary.tsv`: summary of read mapping and pileup for all the species in the rep-genome database
-
-   ```
-   species_id  genome_length  covered_bases  total_depth  aligned_reads  mapped_reads  fraction_covered   mean_coverage
-   102506      5339468        2373275        8045342      468667         224553        0.444              3.390
-   102337      2749621        2566404        47723458     1479479        1010530       0.933              18.595
-   ```
-   - _species_id_: six digits species id
-   - _genome_length_: genome length
-   - _covered_bases_: number of bases covered by at least two reads
-   - _total_depth_: total read depth across all _covered_bases_
-   - _aligned_reads_: total read counts across _covered_bases_ before post-alignment filter
-   - _mapped_reads_: total read counts across _covered_bases_ after post-alignment filter
-   - _fraction_covered_: fraction of _covered_bases_ (horizontal genome coverage)
-   - _mean_coverage_: mean read depth across all _covered_bases_ (vertical genome coverage)
-
-
-- `{species}.snps.tsv.lz4`: per-species read pileup results 
-
-   ```
-   ref_id                    ref_pos   ref_allele  depth   count_a  count_c  count_g  count_t
-   gnl|Prokka|UHGG144544_1   881435    T           11      0        0        0        11
-   gnl|Prokka|UHGG144544_1   881436    T           13      0        5        0        8
-   gnl|Prokka|UHGG144544_1   881437    T           12      0        6        0        6
-   ```
-   - _ref_id_: scaffold/contig id
-   - _ref_pos_: reference position
-   - _ref_allele_: reference nucleodie
-   - _depth_: number of mapped reads
-   - _count_a_: read counts of A allele
-   - _count_c_: read counts of C allele
-   - _count_g_: read counts of G allele
-   - _count_t_: read counts of T allele
    
 - In the `advanced` mode, per-species pileup results will also include the called variants for **all** the covered genomic sites. 
 
