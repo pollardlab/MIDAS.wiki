@@ -1,29 +1,4 @@
 
-## Species To Genotype
-
-Results from the SCGs profiling are used to identify the panel of species eligible for strain-level genomic variation analysis. In the `run_snps` and `run_genes` analysis, users need to pass the `--select_by` and `--select_threshold` accordingly to select the list of species to genotype. `--select_by` are comma separated columns from above mentioned `species_profile.tsv`, and `--select_threshold` are comma separated corresponding cutoff values.
-
-For sufficiently abundant species selection, we recommend using the combination of `median_marker_coverage > 2X` and `unique_fraction_covered > 0.5`:
-
-```
---select_by median_marker_coverage,unique_fraction_covered --select_threshold=2,0.5 
-```
-
-For genotyping low abundant species, users need to adjust the parameters properly:
-
-```
---select_by median_marker_coverage,unique_fraction_covered --select_threshold=0,0.5 
-```
-
-An alternative way is to pass a comma separated species of interests to `--species_list`. It is worth noting that the species in the provided species list is still subject to the `--select_threshold` restriction. Users can set `--select_threshold=-1` to escape species selection filters based on the SCG species profiling:
-
-```
---species_list 102337,102506 --select_threshold=-1
-```
-
-Sample-specific rep-genome and/or pan-genome database would be built only for the species passing the above mentioned filters in the single-sample SNV or CNV module. 
-
-
 ### Output files
 
 - Each column in the single-sample `species_profile.tsv` are merged across samples into a species-by-sample matrix, shown as following:
