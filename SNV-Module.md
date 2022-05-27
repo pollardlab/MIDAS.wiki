@@ -1,7 +1,6 @@
 
 # SNV Module: Population Single Nucleotide Variants Calling
 
-The SNV module proceeds in two phages: (1) single-sample read pileup (2) population variants calling across all the samples. The first step can be run in parallel.  We presuppose users already follow the [database customization](https://github.com/czbiohub/MIDAS2.0/wiki/Data-customization) step, and either have `species_profile.tsv` for each sample or a prebuilt rep-genome database ready for the SNV module.
 
 
 ## Single-Sample SNV Analysis
