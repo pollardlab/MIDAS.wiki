@@ -11,3 +11,7 @@ MIDAS 2.0 contains two strain-level reads-to-table analysis modules: population 
 
 
 ![Figure 1: MIDAS 2.0 Analysis Modules](https://github.com/czbiohub/MIDAS2.0/blob/master/docs/images/Fig.Modules.png?raw=true "Title")
+
+## MIDASDB
+
+![Figure 1: MIDAS 2.0 Analysis Modules](https://github.com/czbiohub/MIDAS2.0/blob/master/docs/images/Fig.DB.Layout.png?raw=true "Title")
