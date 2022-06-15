@@ -1,4 +1,4 @@
-# Metagenomic Intra-Species Diversity Analysis 2.0
+# Metagenomic Intra-Species Diversity Analysis 2
 
 Metagenomic Intra-Species Diversity Analysis ([MIDAS](https://genome.cshlp.org/content/26/11/1612)) is an integrated pipeline for profiling strain-level genomic variations in shotgun metagenomic data. The standard MIDAS workflow harnesses a reference database of 5,926 species extracted from 30,000 genomes (MIDAS DB v1.2).
 
